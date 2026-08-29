@@ -130,13 +130,7 @@
         const curScroll = window.scrollY || window.pageYOffset || 0;
 
         if (targetId === 'capacidades') {
-          // Point to top of Story / Capacidades intro curtain
-          const storyEl = document.getElementById('story');
-          if (storyEl) {
-            targetTop = storyEl.getBoundingClientRect().top + curScroll;
-          } else {
-            targetTop = rect.top + curScroll - 40;
-          }
+          targetTop = rect.top + curScroll - 40;
         } else if (targetId === 'trabajos') {
           targetTop = rect.top + curScroll - 40;
         } else if (targetId === 'testimonios') {

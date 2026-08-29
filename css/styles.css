@@ -1741,7 +1741,8 @@ body {
   color: #fff;
 }
 
-[data-theme="light"] .pt-item input:checked + .pt-content .pt-text {
+[data-theme="light"] .pt-item input:checked + .pt-content .pt-text,
+[data-theme="light"] .pt-item input:checked + .pt-content .pt-icon {
   color: #000;
 }
 
