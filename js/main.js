@@ -413,6 +413,13 @@
 
     if (heroPlayBtn) heroPlayBtn.addEventListener('click', e => { e.stopPropagation(); togglePlay(); });
     if (dockPlayBtn) dockPlayBtn.addEventListener('click', e => { e.stopPropagation(); togglePlay(); });
+    
+    // Toggle Collapse state when clicking Album Art
+    if (dockArt && dockPlayer) {
+      dockArt.addEventListener('click', () => {
+        dockPlayer.classList.toggle('is-collapsed');
+      });
+    }
 
     if (heroPrevBtn) heroPrevBtn.addEventListener('click', () => { audio.currentTime = 0; });
     if (heroNextBtn) heroNextBtn.addEventListener('click', () => {

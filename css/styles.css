@@ -14,8 +14,8 @@
   --c-card-hover:   rgba(255, 255, 255, 0.08);
   --c-card-border:  rgba(255, 255, 255, 0.09);
   
-  --c-blue:         #0050FF;
-  --c-blue-glow:    rgba(0, 80, 255, 0.45);
+  --c-blue:         #3388FF;
+  --c-blue-glow:    rgba(51, 136, 255, 0.45);
   --c-cyan:         #00D6FF;
   --c-cyan-glow:    rgba(0, 214, 255, 0.35);
   --c-purple:       #9d4edd;
@@ -63,8 +63,8 @@
   --c-card-hover:   #ffffff;
   --c-card-border:  rgba(0, 0, 0, 0.08);
   
-  --c-blue:         #0050FF;
-  --c-blue-glow:    rgba(0, 80, 255, 0.25);
+  --c-blue:         #3388FF;
+  --c-blue-glow:    rgba(51, 136, 255, 0.25);
   --c-cyan:         #d97706;   /* Sunny Amber */
   --c-cyan-glow:    rgba(217, 119, 6, 0.25);
   --c-purple:       #d97706;   /* Golden Solar Amber */
@@ -524,7 +524,8 @@ body {
   white-space: nowrap;
 }
 
-[data-theme="light"] .hero-vertical { color: #001f3f; opacity: 0.85; }
+[data-theme="light"] .hero-vertical { color: #ffffff; opacity: 0.9; }
+[data-theme="light"] .hero-eyebrow { color: #ffffff; font-weight: 600; opacity: 0.95; }
 
 .hero-h1 {
   font-family: var(--font-display);
@@ -538,8 +539,11 @@ body {
   overflow-wrap: break-word;
 }
 
+[data-theme="light"] .hero-h1 { color: #ffffff; }
+
 .h-line { display: block; }
 .h-line.multidisciplinary { color: var(--c-text-main); }
+[data-theme="light"] .h-line.multidisciplinary { color: #ffffff; }
 
 .h-letter {
   display: inline-block;
@@ -806,6 +810,17 @@ body {
   overflow: hidden;
   box-shadow: 0 4px 14px var(--vol-glow);
   flex-shrink: 0;
+  cursor: pointer;
+}
+
+.spotify-player.is-collapsed {
+  padding: 6px;
+  border-radius: 50%;
+  gap: 0;
+}
+
+.spotify-player.is-collapsed .sp-controls {
+  display: none;
 }
 
 .sp-album-art.is-spinning { animation: vinyl-rotate 4s linear infinite; }
