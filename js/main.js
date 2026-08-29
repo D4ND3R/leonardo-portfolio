@@ -1134,6 +1134,47 @@
     }, { passive: true });
 
     layout();
+
+    // ── Airplane Scroll Logic ──
+    const plane = document.getElementById('lab-plane');
+    const scrub = document.querySelector('.lab-scrub');
+    if (plane && labSection && scrub) {
+      Scroll.add(() => {
+        const scrubRect = Scroll.rect(scrub);
+        const vh = Scroll.vh();
+        const vw = document.body.clientWidth;
+
+        // Progress p goes from 0 to 1 as the scrub spacer enters and fully scrolls past the viewport
+        let p = (vh - scrubRect.top) / (scrubRect.height + vh);
+        
+        if (p < -0.1 || p > 1.1) {
+          plane.style.opacity = '0';
+          return;
+        }
+        
+        p = Math.max(0, Math.min(1, p));
+        
+        // Fade in and out at edges
+        if (p < 0.1) {
+          plane.style.opacity = (p / 0.1).toFixed(2);
+        } else if (p > 0.9) {
+          plane.style.opacity = ((1 - p) / 0.1).toFixed(2);
+        } else {
+          plane.style.opacity = '1';
+        }
+        
+        // Path math
+        const x = -150 + (vw + 300) * p;
+        const y = Math.sin(p * Math.PI * 2) * 140; // Sine wave altitude
+        
+        // Tangent angle
+        const dx = vw + 300;
+        const dy = Math.cos(p * Math.PI * 2) * 140 * Math.PI * 2;
+        const angle = (Math.atan2(dy, dx) * 180 / Math.PI) - 31; // -31 deg intrinsic SVG offset
+
+        plane.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${angle}deg)`;
+      });
+    }
   })();
 
   /* ── 13. 3D Card Tilt with Specular Glare Follow ── */
