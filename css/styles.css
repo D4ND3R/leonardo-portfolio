@@ -40,10 +40,10 @@
 
   --contact-bg:     #0a0a0f;
   --contact-card:   rgba(18, 14, 34, 0.95);
-  --contact-border: rgba(157, 78, 221, 0.4);
-  --contact-badge:  rgba(157, 78, 221, 0.15);
-  --contact-badge-text: #d8b4fe;
-  --chip-selected:  linear-gradient(135deg, #9d4edd, #00D6FF);
+  --contact-border: rgba(217, 119, 6, 0.4);
+  --contact-badge:  rgba(217, 119, 6, 0.15);
+  --contact-badge-text: #fbbf24;
+  --chip-selected:  linear-gradient(135deg, #d97706, #00D6FF);
 
   --font-display:   'Space Grotesk', -apple-system, sans-serif;
   --font-sans:      'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -506,7 +506,7 @@ body {
 }
 
 [data-theme="light"] .hero-eyebrow {
-  color: #004b75;
+  color: #001f3f; /* Darker navy for better contrast against sunny blue sky */
 }
 
 /* Vertical Text Fixed on Far-Left Gutter */
@@ -524,7 +524,7 @@ body {
   white-space: nowrap;
 }
 
-[data-theme="light"] .hero-vertical { color: #203a4c; opacity: 0.8; }
+[data-theme="light"] .hero-vertical { color: #001f3f; opacity: 0.85; }
 
 .hero-h1 {
   font-family: var(--font-display);
@@ -1401,7 +1401,7 @@ body {
   position: sticky;
   top: 0;
   z-index: 13;
-  background: var(--c-bg);
+  background: var(--surface-raised);
   padding: 140px 0 160px 0;
   box-shadow: 0 -40px 100px rgba(0, 0, 0, 0.5);
 }
@@ -1502,11 +1502,15 @@ body {
   width: 1920px;
   max-width: none;
   aspect-ratio: 1440 / 340;
-  background-image: var(--land-crest-img);
+  background-image: url("/assets/footer-land.png");
   background-size: 100% 100%;
   background-repeat: no-repeat;
   pointer-events: none;
   z-index: 2;
+}
+
+[data-theme="dark"] .contact-land-crest {
+  display: none;
 }
 
 /* Pure GPU Radial Gradient Aura — Zero Raster Blur Cost for Instant 60 FPS */

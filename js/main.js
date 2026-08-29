@@ -567,6 +567,13 @@
         }
         if (dockPlayer) {
           dockPlayer.classList.remove('is-docked');
+          dockPlayer.style.opacity = '0';
+          dockPlayer.style.visibility = 'hidden';
+          dockPlayer.style.pointerEvents = 'none';
+          dockPlayer.style.left = '';
+          dockPlayer.style.top = '';
+          dockPlayer.style.bottom = '';
+          dockPlayer.style.right = '';
         }
       } else {
         if (heroPlayer) {
@@ -575,6 +582,9 @@
         }
         if (dockPlayer) {
           dockPlayer.classList.add('is-docked');
+          dockPlayer.style.opacity = '1';
+          dockPlayer.style.visibility = 'visible';
+          dockPlayer.style.pointerEvents = 'auto';
         }
       }
     });
