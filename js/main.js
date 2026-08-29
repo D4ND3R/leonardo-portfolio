@@ -598,56 +598,7 @@
 
     // DRAGGABLE MUSIC PLAYER ENGINE (CAN BE MOVED ANYWHERE ON SCREEN)
     if (dockPlayer) {
-      let isDragging = false;
-      let startX = 0, startY = 0;
-      let initLeft = 0, initTop = 0;
 
-      dockPlayer.addEventListener('pointerdown', e => {
-        if (e.target.closest('button, .sp-progress-wrap')) return;
-        
-        isDragging = true;
-        dockPlayer.classList.add('is-dragging');
-        
-        const rect = dockPlayer.getBoundingClientRect();
-        initLeft = rect.left;
-        initTop = rect.top;
-        startX = e.clientX;
-        startY = e.clientY;
-
-        dockPlayer.style.bottom = 'auto';
-        dockPlayer.style.right = 'auto';
-        dockPlayer.style.left = `${initLeft}px`;
-        dockPlayer.style.top = `${initTop}px`;
-
-        dockPlayer.setPointerCapture(e.pointerId);
-      });
-
-      dockPlayer.addEventListener('pointermove', e => {
-        if (!isDragging) return;
-        const dx = e.clientX - startX;
-        const dy = e.clientY - startY;
-
-        let newLeft = initLeft + dx;
-        let newTop = initTop + dy;
-
-        const maxL = window.innerWidth - dockPlayer.offsetWidth - 16;
-        const maxT = window.innerHeight - dockPlayer.offsetHeight - 16;
-        newLeft = Math.max(16, Math.min(maxL, newLeft));
-        newTop = Math.max(16, Math.min(maxT, newTop));
-
-        dockPlayer.style.left = `${newLeft}px`;
-        dockPlayer.style.top = `${newTop}px`;
-      });
-
-      function stopDrag(e) {
-        if (!isDragging) return;
-        isDragging = false;
-        dockPlayer.classList.remove('is-dragging');
-        try { dockPlayer.releasePointerCapture(e.pointerId); } catch (_) {}
-      }
-
-      dockPlayer.addEventListener('pointerup', stopDrag);
-      dockPlayer.addEventListener('pointercancel', stopDrag);
     }
   })();
 
