@@ -232,7 +232,7 @@
     }
     renderRing();
 
-    const hoverTargets = document.querySelectorAll('a, button, .project-tile, .showcase-card, .t-card-box, .spotify-player, .hero-sleek-player, .ios-vol-pill, .pgf-card, .scope-chip');
+    const hoverTargets = document.querySelectorAll('a, button, .project-tile, .showcase-card, .t-card-box, .spotify-player, .hero-sleek-player, .ios-vol-pill, .pgf-card, .pt-item');
     hoverTargets.forEach(el => {
       el.addEventListener('mouseenter', () => ring.classList.add('is-hovering'));
       el.addEventListener('mouseleave', () => ring.classList.remove('is-hovering'));
@@ -1181,23 +1181,21 @@
   })();
 
   /* ── 14. Interactive Contact Scope Selector & WhatsApp URL Generator ── */
-  (function initContactScopePicker() {
-    const chips = document.querySelectorAll('.scope-chip');
+  (function initScopePicker() {
+    const radios = document.querySelectorAll('input[name="projectType"]');
     const waBtn = document.getElementById('contact-wa-btn');
-    if (!chips.length || !waBtn) return;
+    if (!radios.length || !waBtn) return;
 
-    let selectedScope = 'Sitio Web & Web App a Medida';
+    let selectedScope = document.querySelector('input[name="projectType"]:checked')?.value || 'Web App';
 
     function updateWhatsAppUrl() {
       const msg = `Hola Leonardo, me gustaría cotizar / desarrollar: *${selectedScope}* para mi negocio.`;
       waBtn.href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
     }
 
-    chips.forEach(chip => {
-      chip.addEventListener('click', () => {
-        chips.forEach(c => c.classList.remove('is-selected'));
-        chip.classList.add('is-selected');
-        selectedScope = chip.dataset.scope || chip.textContent.trim();
+    radios.forEach(radio => {
+      radio.addEventListener('change', (e) => {
+        selectedScope = e.target.value;
         updateWhatsAppUrl();
       });
     });

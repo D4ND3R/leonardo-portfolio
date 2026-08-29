@@ -469,39 +469,71 @@
 
     <div class="contact-aura" aria-hidden="true"></div>
 
-    <div class="contact-box">
-      <div class="contact-command-station">
-        
-        <!-- Live Radar Availability Beacon -->
-        <div class="contact-radar-badge">
-          <span class="radar-dot"></span>
-          <span>ONLINE NOW &middot; RESPUESTA EN &lt; 15 MIN &middot; TRATO DIRECTO</span>
-        </div>
+    <div class="contact-container">
+      <div class="contact-grid">
+        <!-- Left Column: Big typography -->
+        <div class="contact-text-col">
+          <div class="availability-pill">
+            <span class="pulse-dot-green"></span>
+            <span>Disponible para nuevos proyectos</span>
+          </div>
+          
+          <h2 class="contact-huge-title">Construyamos<br>el futuro.</h2>
+          <p class="contact-desc">
+            Sistemas robustos, interfaces premium y agentes de IA diseñados a medida. Inicia una conversación y materializa tu visión.
+          </p>
 
-        <h2 class="contact-main-h2">Iniciemos tu próximo sistema</h2>
-        <p class="contact-sub-p">
-          Selecciona la solución tecnológica que deseas desarrollar o automatizar para abrir conversación directa con Leonardo.
-        </p>
-
-        <!-- Interactive Project Scope Selector -->
-        <div class="project-scope-picker" role="group" aria-label="Selector de tipo de proyecto">
-          <div class="scope-picker-title">¿Qué solución necesitas construir?</div>
-          <div class="scope-chips">
-            <button type="button" class="scope-chip is-selected" data-scope="Sitio Web & Web App a Medida">⚡ Sitio Web / App a Medida</button>
-            <button type="button" class="scope-chip" data-scope="Agente de IA / RAG Local Privado">🤖 Agente de IA / RAG Privado</button>
-            <button type="button" class="scope-chip" data-scope="Automatización de Flujos & n8n">🔄 Automatización Operativa</button>
-            <button type="button" class="scope-chip" data-scope="Sistema Full-Stack & Portal">🏗️ Sistema Full-Stack / Portal</button>
+          <div class="contact-direct-links">
+            <a href="mailto:leonardo@ejemplo.com" class="direct-link">leonardo@ejemplo.com</a>
+            <span class="direct-divider">/</span>
+            <a href="https://linkedin.com" target="_blank" class="direct-link">LinkedIn</a>
           </div>
         </div>
 
-        <!-- Direct Conversion Actions -->
-        <div class="contact-actions">
-          <a href="https://wa.me/?text=Hola%20Leonardo,%20me%20gustaría%20cotizar%20un%20proyecto" target="_blank" rel="noopener noreferrer" class="btn-whatsapp-big" id="contact-wa-btn">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.301-.15-1.78-.879-2.056-.98-.277-.101-.478-.15-.678.15-.2.3-.777.98-.952 1.18-.176.2-.351.226-.652.075-.301-.15-1.27-.468-2.42-1.493-.895-.798-1.5-1.784-1.676-2.085-.175-.3-.019-.463.132-.613.136-.134.301-.35.451-.525.15-.175.2-.3.301-.5.1-.2.05-.375-.025-.525-.075-.15-.677-1.634-.928-2.24-.244-.59-.492-.51-.677-.52-.175-.008-.376-.01-.577-.01-.2 0-.526.075-.802.375-.276.3-1.053 1.03-1.053 2.512s1.078 2.913 1.228 3.113c.15.2 2.122 3.24 5.141 4.543.718.31 1.278.495 1.715.634.721.23 1.377.198 1.896.12.578-.088 1.78-.727 2.03-1.43.25-.702.25-1.303.175-1.43-.075-.126-.276-.201-.577-.351zM12.04 2C6.524 2 2.04 6.505 2.04 12.044c0 1.98.577 3.826 1.572 5.385L2 22l4.73-1.543a10.02 10.02 0 0 0 5.31 1.587c5.516 0 10.04-4.505 10.04-10.044C22.08 6.505 17.556 2 12.04 2z"/></svg>
-            <span>Iniciar Conversación por WhatsApp</span>
-          </a>
-        </div>
+        <!-- Right Column: Glassmorphism interactive panel -->
+        <div class="contact-card-col">
+          <div class="contact-glass-panel">
+            <h3 class="panel-h3">Inicia tu cotización</h3>
+            <p class="panel-p">Selecciona el tipo de solución que buscas:</p>
+            
+            <div class="project-types">
+              <label class="pt-item">
+                <input type="radio" name="projectType" value="Web App" checked>
+                <div class="pt-content">
+                  <div class="pt-icon">⚡</div>
+                  <div class="pt-text">Web / App</div>
+                </div>
+              </label>
+              <label class="pt-item">
+                <input type="radio" name="projectType" value="IA">
+                <div class="pt-content">
+                  <div class="pt-icon">🤖</div>
+                  <div class="pt-text">IA / RAG</div>
+                </div>
+              </label>
+              <label class="pt-item">
+                <input type="radio" name="projectType" value="Automatizacion">
+                <div class="pt-content">
+                  <div class="pt-icon">🔄</div>
+                  <div class="pt-text">Sistemas</div>
+                </div>
+              </label>
+              <label class="pt-item">
+                <input type="radio" name="projectType" value="Full-Stack">
+                <div class="pt-content">
+                  <div class="pt-icon">🏗️</div>
+                  <div class="pt-text">SaaS / B2B</div>
+                </div>
+              </label>
+            </div>
 
+            <a href="https://wa.me/?text=Hola%20Leonardo" target="_blank" rel="noopener noreferrer" class="contact-submit-btn" id="contact-wa-btn">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="margin-right: 10px;"><path d="M17.472 14.382c-.301-.15-1.78-.879-2.056-.98-.277-.101-.478-.15-.678.15-.2.3-.777.98-.952 1.18-.176.2-.351.226-.652.075-.301-.15-1.27-.468-2.42-1.493-.895-.798-1.5-1.784-1.676-2.085-.175-.3-.019-.463.132-.613.136-.134.301-.35.451-.525.15-.175.2-.3.301-.5.1-.2.05-.375-.025-.525-.075-.15-.677-1.634-.928-2.24-.244-.59-.492-.51-.677-.52-.175-.008-.376-.01-.577-.01-.2 0-.526.075-.802.375-.276.3-1.053 1.03-1.053 2.512s1.078 2.913 1.228 3.113c.15.2 2.122 3.24 5.141 4.543.718.31 1.278.495 1.715.634.721.23 1.377.198 1.896.12.578-.088 1.78-.727 2.03-1.43.25-.702.25-1.303.175-1.43-.075-.126-.276-.201-.577-.351zM12.04 2C6.524 2 2.04 6.505 2.04 12.044c0 1.98.577 3.826 1.572 5.385L2 22l4.73-1.543a10.02 10.02 0 0 0 5.31 1.587c5.516 0 10.04-4.505 10.04-10.044C22.08 6.505 17.556 2 12.04 2z"/></svg>
+              <span>Contactar por WhatsApp</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left:auto;"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            </a>
+          </div>
+        </div>
       </div>
     </div>
 
