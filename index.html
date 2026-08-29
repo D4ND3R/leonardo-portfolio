@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leonardo Diaz Delgado — Soluciones Tecnológicas para Negocios</title>
+  <meta name="description" content="Construyo la tecnología que tu negocio necesita: sitios web a medida, sistemas full-stack, automatización e IA aplicada.">
+  <link rel="canonical" href="https://leonardodiazdelgado.com/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Leonardo Diaz Delgado — Soluciones Tecnológicas">
+  <meta property="og:description" content="Construyo la tecnología que tu negocio necesita, no la que vende una agencia.">
+  <meta name="theme-color" content="#050508">
+
+  <!-- Typography: Space Grotesk, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Custom Interactive Cursor Follower -->
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-follower" aria-hidden="true"></div>
+
+  <!-- Thinner Fixed Vertical iOS Volume Slider (Right Edge of Viewport) -->
+  <aside class="ios-volume-slider" id="ios-volume-slider" aria-label="Control de volumen general">
+    <div class="ios-vol-pill" id="ios-vol-pill" aria-label="Barra de volumen vertical">
+      <div class="ios-vol-fill" id="ios-vol-fill"></div>
+      <div class="ios-vol-icon" id="ios-vol-icon" aria-label="Silenciar / Activar sonido">
+        <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Audio Element (Downloaded MP3 with Loop enabled) -->
+  <audio id="audio-track" src="assets/audio-track.mp3" preload="metadata" loop></audio>
+
+  <!-- ════ 1. STREAMLINED SMART AUTO-EXPANDING NAVBAR ════ -->
+  <header id="nav" aria-label="Navegación principal">
+    
+    <!-- Left: Location with Pin Icon (Click returns to Hero) -->
+    <a href="#hero" class="nav-location" aria-label="Ir al inicio">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+      <span>CIUDAD DE MÉXICO &middot; REMOTO</span>
+    </a>
+
+    <!-- Center: Smart Pill with Expandable Links (Includes Home / Inicio) -->
+    <div class="nav-center-pill" id="nav-center-pill" role="navigation" aria-label="Enlaces rápidos">
+      <a href="#hero" class="nav-avatar-link" aria-label="Ir al inicio">
+        <img class="nav-avatar-img" src="assets/t-jared-bell.jpeg" alt="Leonardo Diaz Delgado">
+      </a>
+      <span class="nav-status-text">Available for work</span>
+      <div class="nav-status-ring" aria-hidden="true">
+        <span class="nav-status-dot"></span>
+      </div>
+
+      <div class="nav-links-inner" id="nav-links-inner">
+        <a href="#hero" class="nav-link-item">Inicio</a>
+        <a href="#capacidades" class="nav-link-item">Capacidades</a>
+        <a href="#trabajos" class="nav-link-item">Trabajos</a>
+        <a href="#testimonios" class="nav-link-item">Testimonios</a>
+        <a href="#lab" class="nav-link-item">Lab 3D</a>
+        <a href="#contacto" class="nav-link-item">Contacto</a>
+      </div>
+    </div>
+
+    <!-- Right: Theme Toggle (Dark & Light Mode Switcher) -->
+    <button class="theme-toggle-btn" id="theme-toggle-btn" aria-label="Cambiar tema claro / oscuro">
+      <svg id="theme-icon-light" viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z"/></svg>
+      <svg id="theme-icon-dark" style="display:none;" viewBox="0 0 24 24"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0s-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.03-.39-1.41 0s-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41l-1.06-1.06zm1.06-10.96c.39-.39.39-1.03 0-1.41s-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06c.39-.39.39-1.03 0-1.41s-1.02-.39-1.41 0z"/></svg>
+    </button>
+
+  </header>
+
+  <!-- ════ 2. PINNED STICKY HERO (Z-INDEX 1) ════ -->
+  <section class="hero" id="hero">
+    <!-- WebGL Ambient Shader Canvas -->
+    <canvas id="shader-canvas"></canvas>
+    
+    <!-- Night Stars / Day Sunny Cirrus Layer -->
+    <div class="hero-stars" aria-hidden="true"></div>
+    <div class="hero-sky-day" aria-hidden="true"></div>
+
+    <!-- Celestial Objects: Glowing Sun in Light Mode / Moon in Dark Mode -->
+    <img class="sun-group" src="assets/sun.svg" alt="" aria-hidden="true">
+    <div class="moon-group" aria-hidden="true">
+      <img src="assets/moon.svg" alt="" aria-hidden="true">
+    </div>
+
+    <!-- Drifting Atmospheric Clouds -->
+    <img class="hero-cloud cloud-a" src="assets/cloud.svg" alt="" aria-hidden="true">
+    <img class="hero-cloud cloud-b" src="assets/cloud.svg" alt="" aria-hidden="true">
+
+    <div class="hero-noise" aria-hidden="true"></div>
+
+    <div class="hero-content" id="hero-content">
+      <div class="hero-layout">
+        
+        <!-- Left Column: Fixed Typography Headline & Clean Margin Vertical Text -->
+        <div class="hero-text-col">
+          <span class="hero-vertical" aria-hidden="true">SYSTEMS / ARCHITECTURE / APPLIED AI</span>
+
+          <p class="hero-eyebrow">
+            <span>●</span> Leonardo Diaz Delgado &ndash; Soluciones Tecnológicas
+          </p>
+
+          <h1 class="hero-h1">
+            <span class="h-line multidisciplinary">Construyo tecnología que</span>
+            <span class="h-line" id="scramble">Rinde</span>
+          </h1>
+        </div>
+
+        <!-- Right Column: Sleek Spotify / Apple Music Style Player with Background Glow -->
+        <div class="hero-player-col">
+          <div class="hero-sleek-player" id="hero-sleek-player" role="region" aria-label="Reproductor de música">
+            
+            <!-- Controls Row: Shuffle, Prev, Big Play, Next, Loop -->
+            <div class="h-player-controls">
+              
+              <!-- Shuffle Button -->
+              <button class="ctrl-btn" id="hero-shuffle-btn" aria-label="Aleatorio">
+                <svg viewBox="0 0 24 24"><path d="M10.59 9.17L5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41l-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z"/></svg>
+              </button>
+
+              <!-- Previous Button -->
+              <button class="ctrl-btn" id="hero-prev-btn" aria-label="Anterior">
+                <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+              </button>
+
+              <!-- Main Circular Play Button -->
+              <button class="play-circle-lg" id="hero-play-btn" aria-label="Reproducir / Pausar">
+                <svg id="hero-play-icon" viewBox="0 0 24 24"><polygon points="8 5 19 12 8 19 8 5"></polygon></svg>
+                <svg id="hero-pause-icon" style="display:none;" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14"></rect><rect x="14" y="5" width="4" height="14"></rect></svg>
+              </button>
+
+              <!-- Next Button -->
+              <button class="ctrl-btn" id="hero-next-btn" aria-label="Siguiente">
+                <svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+              </button>
+
+              <!-- Repeat / Loop Button -->
+              <button class="ctrl-btn is-active" id="hero-loop-btn" aria-label="Repetir en loop">
+                <svg viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg>
+              </button>
+
+            </div>
+
+            <!-- Sleek Timeline Scrub Row -->
+            <div class="h-player-timeline">
+              <span class="time-label" id="hero-t-current">0:00</span>
+              <div class="scrub-track-lg" id="hero-scrub-bar" aria-label="Barra de reproducción">
+                <div class="scrub-bg-lg">
+                  <div class="scrub-fill-lg" id="hero-scrub-fill"></div>
+                </div>
+              </div>
+              <span class="time-label" id="hero-t-total">--:--</span>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ 3. STORY SECTION (SCROLLS OVER PINNED HERO WITH SKY-BAND — Z-INDEX 10) ════ -->
+  <section class="story" id="story">
+    <!-- Authentic Watercolor Liquid Ink Cloud Band (Figma Node 128:3824) -->
+    <div class="sky-band" aria-hidden="true"></div>
+
+    <div class="intro-copy">
+      <p class="intro-type">La mayoría de las empresas no necesitan otra agencia de marketing; necesitan sistemas sólidos, software rápido y automatizaciones que eliminen fricción operativa.</p>
+      <p class="intro-type bold">Construyo la tecnología que tu negocio realmente necesita para operar y escalar, no la que te vende una agencia genérica.</p>
+    </div>
+  </section>
+
+  <!-- ════ 4. SECTION 01: CAPACIDADES + SCROLL-DRIVEN PAPER PLANE (Z-INDEX 10) ════ -->
+  <section class="featured-work" id="capacidades">
+    
+    <!-- Scroll-Driven Paper Plane & Dotted Bezier Trail -->
+    <div class="plane-fly" aria-hidden="true">
+      <svg class="plane-trail" viewBox="0 0 1440 3021" fill="none" preserveAspectRatio="none">
+        <defs>
+          <mask id="planeTrailMask">
+            <path id="planeTrailMaskPath" fill="none" stroke="#fff" stroke-width="44"
+              d="M 210 110 C 110 200 70 325 88 410 C 103 488 192 528 255 555"/>
+          </mask>
+        </defs>
+        <path id="planeMotionPath" fill="none" stroke="none"
+          d="M 210 110 C 110 200 70 325 88 410 C 103 488 192 528 255 555"/>
+        <path id="planeTrailPath" fill="none" stroke="#00D6FF" stroke-width="1.6"
+          stroke-linecap="butt" stroke-dasharray="10 6" mask="url(#planeTrailMask)"
+          d="M 210 110 C 110 200 70 325 88 410 C 103 488 192 528 255 555"/>
+      </svg>
+      <img class="plane-sprite" src="assets/plane.svg" alt="" aria-hidden="true">
+    </div>
+
+    <!-- Infinite Tech Capabilities Marquee -->
+    <div class="logo-marquee-wrap" aria-label="Ecosistema tecnológico">
+      <div class="logo-marquee-inner">
+        <div class="tech-badge"><span class="dot"></span> Next.js &middot; SSR</div>
+        <div class="tech-badge"><span class="dot"></span> Python &middot; FastAPI</div>
+        <div class="tech-badge"><span class="dot"></span> PostgreSQL &middot; SQL</div>
+        <div class="tech-badge"><span class="dot"></span> OpenAI &middot; Claude API</div>
+        <div class="tech-badge"><span class="dot"></span> Local LLMs (vLLM)</div>
+        <div class="tech-badge"><span class="dot"></span> Docker &middot; Cloud</div>
+        <div class="tech-badge"><span class="dot"></span> WebGL 60 FPS</div>
+        <div class="tech-badge"><span class="dot"></span> Pipelines n8n</div>
+        <!-- Duplicado para loop infinito fluido -->
+        <div class="tech-badge"><span class="dot"></span> Next.js &middot; SSR</div>
+        <div class="tech-badge"><span class="dot"></span> Python &middot; FastAPI</div>
+        <div class="tech-badge"><span class="dot"></span> PostgreSQL &middot; SQL</div>
+        <div class="tech-badge"><span class="dot"></span> OpenAI &middot; Claude API</div>
+        <div class="tech-badge"><span class="dot"></span> Local LLMs (vLLM)</div>
+        <div class="tech-badge"><span class="dot"></span> Docker &middot; Cloud</div>
+        <div class="tech-badge"><span class="dot"></span> WebGL 60 FPS</div>
+        <div class="tech-badge"><span class="dot"></span> Pipelines n8n</div>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <span class="section-tag">01 &mdash; Capacidades</span>
+      <h2 class="section-headline">Qué construyo</h2>
+    </div>
+
+    <!-- Scrub-Scale 2×2 Project Tiles -->
+    <div class="project-tiles">
+      
+      <!-- Fila 1 -->
+      <div class="tiles-row">
+        <div class="project-tile">
+          <div class="tile-glare"></div>
+          <span class="tile-num">01.01</span>
+          <h3 class="tile-title">Sitios Web & Apps a Medida</h3>
+          <p class="tile-desc">
+            Interfaces ultra-rápidas, optimizadas para conversión y SEO técnico. Cero constructores lentos o plantillas genéricas: código limpio diseñado para cargar al instante.
+          </p>
+          <ul class="tile-tags">
+            <li class="tile-tag">Next.js / Astro</li>
+            <li class="tile-tag">Modern Web APIs</li>
+            <li class="tile-tag">Core Web Vitals</li>
+            <li class="tile-tag">Rendimiento 60 FPS</li>
+          </ul>
+        </div>
+
+        <div class="project-tile">
+          <div class="tile-glare"></div>
+          <span class="tile-num">01.02</span>
+          <h3 class="tile-title">Sistemas Full-Stack & Portales</h3>
+          <p class="tile-desc">
+            Paneles de control, portales de clientes, software de reservas y plataformas operativas a medida para centralizar la gestión de tu empresa sin software de terceros.
+          </p>
+          <ul class="tile-tags">
+            <li class="tile-tag">Node.js / Python</li>
+            <li class="tile-tag">PostgreSQL</li>
+            <li class="tile-tag">Control de Roles</li>
+            <li class="tile-tag">REST & GraphQL</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Fila 2 -->
+      <div class="tiles-row">
+        <div class="project-tile">
+          <div class="tile-glare"></div>
+          <span class="tile-num">01.03</span>
+          <h3 class="tile-title">Agentes de IA & Automatización</h3>
+          <p class="tile-desc">
+            Chatbots inteligentes conectados a tus bases de datos, flujos de trabajo autónomos y pipelines que reducen horas de tareas manuales repetitivas.
+          </p>
+          <ul class="tile-tags">
+            <li class="tile-tag">OpenAI & Anthropic</li>
+            <li class="tile-tag">Webhooks & APIs</li>
+            <li class="tile-tag">Sincronización CRM</li>
+            <li class="tile-tag">Pipelines n8n</li>
+          </ul>
+        </div>
+
+        <div class="project-tile">
+          <div class="tile-glare"></div>
+          <span class="tile-num">01.04</span>
+          <h3 class="tile-title">Infraestructura de IA Local</h3>
+          <p class="tile-desc">
+            Despliegue de modelos de lenguaje en servidores privados (on-premise o cloud dedicada) para análisis de datos confidenciales y sistemas RAG corporativos.
+          </p>
+          <ul class="tile-tags">
+            <li class="tile-tag">Modelos Locales (vLLM)</li>
+            <li class="tile-tag">Arquitectura RAG</li>
+            <li class="tile-tag">Bases Vectoriales</li>
+            <li class="tile-tag">Privacidad Absoluta</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ════ 5. FEATURED WORK VISUAL SHOWCASE (PHOTO PLATES & HOVER SCRIM — Z-INDEX 11) ════ -->
+  <section class="showcase-section" id="trabajos">
+    <div class="section-head">
+      <span class="section-tag">02 &mdash; Proyectos Destacados</span>
+      <h2 class="section-headline">Sistemas en Producción</h2>
+    </div>
+
+    <div class="showcase-grid">
+      
+      <!-- Plate 1: Generative UI System -->
+      <div class="showcase-card">
+        <img class="showcase-img" src="assets/genUI case study assets/hero asset/hero-plate.jpg" alt="Sistema Generativo de Interfaz">
+        <div class="showcase-scrim">
+          <span class="scrim-badge">Generative UI System</span>
+          <h3 class="scrim-title">Hatcha &middot; Arquitectura GenUI</h3>
+          <p class="scrim-desc">Sistema de interfaces generadas en tiempo de ejecución gobernadas por reglas de diseño dinámicas y modelos LLM.</p>
+        </div>
+      </div>
+
+      <!-- Plate 2: Telecom AI Care -->
+      <div class="showcase-card">
+        <img class="showcase-img" src="assets/fireflut/mwc-hero-plate.jpg" alt="Gemini Telecom AI">
+        <div class="showcase-scrim">
+          <span class="scrim-badge">AI Customer Care</span>
+          <h3 class="scrim-title">Fireflut &middot; Telecom AI Agent</h3>
+          <p class="scrim-desc">Plataforma de soporte conversacional inteligente con micro-animaciones fluidas y analítica de consumo en tiempo real.</p>
+        </div>
+      </div>
+
+      <!-- Plate 3: Time Intelligence -->
+      <div class="showcase-card">
+        <img class="showcase-img" src="assets/existence case study assets/hero asset/hero-plate.jpg" alt="Time Intelligence App">
+        <div class="showcase-scrim">
+          <span class="scrim-badge">Productivity Architecture</span>
+          <h3 class="scrim-title">Existence &middot; Time Intelligence</h3>
+          <p class="scrim-desc">Motor de optimización temporal y analítica de rendimiento operativo para fundadores y equipos de alto impacto.</p>
+        </div>
+      </div>
+
+      <!-- Plate 4: Watch Telemetry -->
+      <div class="showcase-card">
+        <img class="showcase-img" src="assets/Jumpable case study assets/hero asset/hero-plate.jpg" alt="Vertical Jump Lab">
+        <div class="showcase-scrim">
+          <span class="scrim-badge">Sports-Tech Telemetry</span>
+          <h3 class="scrim-title">Jumpable &middot; Wearable Lab</h3>
+          <p class="scrim-desc">Rediseño integral de interfaz watchOS que duplicó la tasa de conversión y facilitó la telemetría biomecánica instantánea.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ════ 6. TESTIMONIOS (SEAMLESS WILLOW FADE & WAVY CREST — Z-INDEX 12) ════ -->
+  <section class="testimonials" id="testimonios">
+    
+    <!-- Day Crest: Organic Wavy Terrain Crest (Figma Node 128:3978) -->
+    <div class="t-wavy-crest" aria-hidden="true"></div>
+
+    <!-- Night Crest: Dark Navy Mask matching Section Raised Surface -->
+    <div class="t-wavy-night" aria-hidden="true"></div>
+
+    <!-- Swaying Willow Layer (Green in Day / Purple in Night) with Soft Gradient Fade -->
+    <div class="t-willow" aria-hidden="true">
+      <div class="t-willow-sway"></div>
+      <div class="t-willow-skin"></div>
+    </div>
+
+    <div class="t-inner">
+      <p class="t-eyebrow">TESTIMONIOS</p>
+      <h2 class="t-heading">En sus palabras</h2>
+
+      <div class="t-grid-cards">
+        
+        <!-- Card 1 -->
+        <figure class="t-card-box" style="--pos: -1;">
+          <div>
+            <img class="t-quoteicon" src="assets/t-quote.svg" alt="" aria-hidden="true">
+            <blockquote class="t-quote-text">
+              "Leonardo tiene una capacidad técnica sobresaliente para traducir problemas de negocio complejos en software limpio, ultra-rápido y altamente escalable. Su enfoque sin intermediarios acelera los tiempos de entrega drásticamente."
+            </blockquote>
+          </div>
+          <div>
+            <hr class="t-divider-line">
+            <figcaption class="t-author-meta">
+              <img class="t-avatar-img" src="assets/t-anna-groat.jpeg" alt="Anna Groat">
+              <div>
+                <div class="t-author-name">Anna Groat</div>
+                <div class="t-author-role">Product Designer &middot; San Francisco</div>
+              </div>
+            </figcaption>
+          </div>
+        </figure>
+
+        <!-- Card 2 -->
+        <figure class="t-card-box" style="--pos: 0;">
+          <div>
+            <img class="t-quoteicon" src="assets/t-quote.svg" alt="" aria-hidden="true">
+            <blockquote class="t-quote-text">
+              "Es un constructor en todo el sentido de la palabra. Conectó nuestros agentes de IA a nuestra infraestructura existente en cuestión de semanas, reduciendo más de 25 horas semanales de trabajo manual en nuestro equipo operativo."
+            </blockquote>
+          </div>
+          <div>
+            <hr class="t-divider-line">
+            <figcaption class="t-author-meta">
+              <img class="t-avatar-img" src="assets/t-jared-bell.jpeg" alt="Jared Bell">
+              <div>
+                <div class="t-author-name">Jared Bell</div>
+                <div class="t-author-role">Director de Tecnología &middot; Vancouver</div>
+              </div>
+            </figcaption>
+          </div>
+        </figure>
+
+        <!-- Card 3 -->
+        <figure class="t-card-box" style="--pos: 1;">
+          <div>
+            <img class="t-quoteicon" src="assets/t-quote.svg" alt="" aria-hidden="true">
+            <blockquote class="t-quote-text">
+              "A diferencia de las agencias tradicionales que te atan a suscripciones propietarias, Leonardo te entrega código 100% tuyo con una arquitectura impecable. Trabajar con él fue la mejor inversión técnica del año."
+            </blockquote>
+          </div>
+          <div>
+            <hr class="t-divider-line">
+            <figcaption class="t-author-meta">
+              <img class="t-avatar-img" src="assets/t-roopam-mishra.jpeg" alt="Roopam Mishra">
+              <div>
+                <div class="t-author-name">Roopam Mishra</div>
+                <div class="t-author-role">Fundador &middot; Tech Ventures</div>
+              </div>
+            </figcaption>
+          </div>
+        </figure>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Pinned Scroll Spacer for Testimonials (Ample Breathing Room) -->
+  <div class="t-scrub" aria-hidden="true"></div>
+
+  <!-- ════ 7. INTERACTIVE 3D COVERFLOW LAB (Z-INDEX 13) ════ -->
+  <section class="playground-section" id="lab">
+    <div class="section-head" style="text-align:center;">
+      <span class="section-tag" style="justify-content:center;">Lab 3D &mdash; Experimentos de Código</span>
+      <h2 class="section-headline">Arquitectura Visual & Prototipos</h2>
+    </div>
+
+    <div class="pgf-stage" id="pgf-stage">
+      <div class="pgf-track" id="pgf-track">
+        <!-- Generado dinámicamente -->
+      </div>
+    </div>
+
+    <div class="pgf-controls">
+      <button class="pgf-btn" id="pgf-prev" aria-label="Anterior">&larr;</button>
+      <button class="pgf-btn" id="pgf-next" aria-label="Siguiente">&rarr;</button>
+    </div>
+  </section>
+
+  <!-- Pinned Scroll Spacer for Lab -->
+  <div class="lab-scrub" aria-hidden="true"></div>
+
+  <!-- ════ 8. SECTION 05: COMMAND CONTACT STATION (Z-INDEX 14) ════ -->
+  <section class="contact-section" id="contacto">
+    
+    <!-- Organic Terrain Horizon Crest (Eliminates Horizontal Straight Line) -->
+    <div class="contact-land-crest" aria-hidden="true"></div>
+
+    <div class="contact-aura" aria-hidden="true"></div>
+
+    <div class="contact-box">
+      <div class="contact-command-station">
+        
+        <!-- Live Radar Availability Beacon -->
+        <div class="contact-radar-badge">
+          <span class="radar-dot"></span>
+          <span>ONLINE NOW &middot; RESPUESTA EN &lt; 15 MIN &middot; TRATO DIRECTO</span>
+        </div>
+
+        <h2 class="contact-main-h2">Iniciemos tu próximo sistema</h2>
+        <p class="contact-sub-p">
+          Selecciona la solución tecnológica que deseas desarrollar o automatizar para abrir conversación directa con Leonardo.
+        </p>
+
+        <!-- Interactive Project Scope Selector -->
+        <div class="project-scope-picker" role="group" aria-label="Selector de tipo de proyecto">
+          <div class="scope-picker-title">¿Qué solución necesitas construir?</div>
+          <div class="scope-chips">
+            <button type="button" class="scope-chip is-selected" data-scope="Sitio Web & Web App a Medida">⚡ Sitio Web / App a Medida</button>
+            <button type="button" class="scope-chip" data-scope="Agente de IA / RAG Local Privado">🤖 Agente de IA / RAG Privado</button>
+            <button type="button" class="scope-chip" data-scope="Automatización de Flujos & n8n">🔄 Automatización Operativa</button>
+            <button type="button" class="scope-chip" data-scope="Sistema Full-Stack & Portal">🏗️ Sistema Full-Stack / Portal</button>
+          </div>
+        </div>
+
+        <!-- Direct Conversion Actions -->
+        <div class="contact-actions">
+          <a href="https://wa.me/?text=Hola%20Leonardo,%20me%20gustaría%20cotizar%20un%20proyecto" target="_blank" rel="noopener noreferrer" class="btn-whatsapp-big" id="contact-wa-btn">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.301-.15-1.78-.879-2.056-.98-.277-.101-.478-.15-.678.15-.2.3-.777.98-.952 1.18-.176.2-.351.226-.652.075-.301-.15-1.27-.468-2.42-1.493-.895-.798-1.5-1.784-1.676-2.085-.175-.3-.019-.463.132-.613.136-.134.301-.35.451-.525.15-.175.2-.3.301-.5.1-.2.05-.375-.025-.525-.075-.15-.677-1.634-.928-2.24-.244-.59-.492-.51-.677-.52-.175-.008-.376-.01-.577-.01-.2 0-.526.075-.802.375-.276.3-1.053 1.03-1.053 2.512s1.078 2.913 1.228 3.113c.15.2 2.122 3.24 5.141 4.543.718.31 1.278.495 1.715.634.721.23 1.377.198 1.896.12.578-.088 1.78-.727 2.03-1.43.25-.702.25-1.303.175-1.43-.075-.126-.276-.201-.577-.351zM12.04 2C6.524 2 2.04 6.505 2.04 12.044c0 1.98.577 3.826 1.572 5.385L2 22l4.73-1.543a10.02 10.02 0 0 0 5.31 1.587c5.516 0 10.04-4.505 10.04-10.044C22.08 6.505 17.556 2 12.04 2z"/></svg>
+            <span>Iniciar Conversación por WhatsApp</span>
+          </a>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Organic Terrain Footer -->
+    <div class="footer-wrap">
+      <div class="footer-content">
+        <p class="ft-credit">&copy; 2026 Leonardo Diaz Delgado &middot; Soluciones Tecnológicas</p>
+        <p class="ft-tag">GMT-6 &middot; 19.4326° N, 99.1332° W &middot; LATAM &middot; REMOTO</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ 9. DRAGGABLE FLOATING SPOTIFY PLAYER (ZERO CONFLICT / STRICT AUTO-HIDE AT TOP) ════ -->
+  <aside class="spotify-player" id="spotify-player" aria-label="Reproductor de audio arrastrable">
+    <div class="sp-album-art" id="sp-album-art" aria-hidden="true">
+      <div class="sp-eq-bars">
+        <div class="sp-eq-bar"></div>
+        <div class="sp-eq-bar"></div>
+        <div class="sp-eq-bar"></div>
+        <div class="sp-eq-bar"></div>
+      </div>
+    </div>
+
+    <div class="sp-controls">
+      <button class="sp-play-btn" id="sp-play-btn" aria-label="Reproducir / Pausar">
+        <svg id="sp-play-icon" viewBox="0 0 24 24"><polygon points="8 5 19 12 8 19 8 5"></polygon></svg>
+        <svg id="sp-pause-icon" style="display:none;" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14"></rect><rect x="14" y="5" width="4" height="14"></rect></svg>
+      </button>
+
+      <div class="sp-track-timeline">
+        <div class="sp-progress-wrap" id="sp-progress-wrap">
+          <div class="sp-progress-bg">
+            <div class="sp-progress-fill" id="sp-progress-fill"></div>
+          </div>
+        </div>
+        <div class="sp-time">
+          <span id="sp-t-current">0:00</span>
+          <span id="sp-t-total">--:--</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Scripts -->
+  <script src="js/shader.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
