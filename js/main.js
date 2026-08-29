@@ -108,6 +108,17 @@
       pill.classList.remove('is-shrunk');
     }
 
+    function getDocTop(el) {
+      if (!el) return 0;
+      let top = 0;
+      let curr = el;
+      while (curr && curr !== document.body && curr !== document.documentElement) {
+        top += curr.offsetTop || 0;
+        curr = curr.offsetParent;
+      }
+      return top;
+    }
+
     // Precision Anchor Scrolling
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
       anchor.addEventListener('click', e => {
@@ -122,26 +133,13 @@
           return;
         }
 
-        const targetEl = document.getElementById(targetId);
+        let targetEl = document.getElementById(targetId);
+        if (targetId === 'capacidades') {
+          targetEl = document.getElementById('story') || targetEl;
+        }
         if (!targetEl) return;
 
-        let targetTop = 0;
-        const rect = targetEl.getBoundingClientRect();
-        const curScroll = window.scrollY || window.pageYOffset || 0;
-
-        if (targetId === 'capacidades') {
-          targetTop = rect.top + curScroll - 40;
-        } else if (targetId === 'trabajos') {
-          targetTop = rect.top + curScroll - 40;
-        } else if (targetId === 'testimonios') {
-          targetTop = rect.top + curScroll;
-        } else if (targetId === 'lab') {
-          targetTop = rect.top + curScroll - 40;
-        } else if (targetId === 'contacto') {
-          targetTop = rect.top + curScroll - 40;
-        } else {
-          targetTop = rect.top + curScroll;
-        }
+        const targetTop = getDocTop(targetEl);
 
         window.scrollTo({
           top: Math.max(0, targetTop),
@@ -408,10 +406,17 @@
     if (heroPlayBtn) heroPlayBtn.addEventListener('click', e => { e.stopPropagation(); togglePlay(); });
     if (dockPlayBtn) dockPlayBtn.addEventListener('click', e => { e.stopPropagation(); togglePlay(); });
     
-    // Toggle Collapse state when clicking Album Art
-    if (dockArt && dockPlayer) {
-      dockArt.addEventListener('click', () => {
-        dockPlayer.classList.toggle('is-collapsed');
+    // Toggle Collapse state when clicking Album Art or Collapsed Ball
+    if (dockPlayer) {
+      dockPlayer.addEventListener('click', e => {
+        if (e.target.closest('#sp-play-btn') || e.target.closest('#sp-progress-wrap')) {
+          return;
+        }
+        if (dockPlayer.classList.contains('is-collapsed')) {
+          dockPlayer.classList.remove('is-collapsed');
+        } else if (e.target.closest('#sp-album-art')) {
+          dockPlayer.classList.add('is-collapsed');
+        }
       });
     }
 
@@ -942,6 +947,8 @@
     Scroll.add(update);
     window.addEventListener('resize', rebuild);
     window.addEventListener('load', rebuild);
+    setTimeout(rebuild, 50);
+    rebuild();
   })();
 
   /* ── 11. Project Tiles: Scrub Scale on Scroll ── */
@@ -1090,41 +1097,63 @@
     // ── Airplane Scroll Logic ──
     const plane = document.getElementById('lab-plane');
     const scrub = document.querySelector('.lab-scrub');
+    const labTrail = document.getElementById('labTrailPath');
     if (plane && labSection && scrub) {
       Scroll.add(() => {
         const scrubRect = Scroll.rect(scrub);
         const vh = Scroll.vh();
-        const vw = document.body.clientWidth;
+        const vw = document.body.clientWidth || window.innerWidth;
+        const centerY = labSection.offsetHeight / 2;
 
         // Progress p goes from 0 to 1 as the scrub spacer enters and fully scrolls past the viewport
         let p = (vh - scrubRect.top) / (scrubRect.height + vh);
         
-        if (p < -0.1 || p > 1.1) {
+        if (p < -0.05 || p > 1.05) {
           plane.style.opacity = '0';
+          if (labTrail) labTrail.style.opacity = '0';
           return;
         }
         
         p = Math.max(0, Math.min(1, p));
         
         // Fade in and out at edges
+        let opacity = '1';
         if (p < 0.1) {
-          plane.style.opacity = (p / 0.1).toFixed(2);
+          opacity = (p / 0.1).toFixed(2);
         } else if (p > 0.9) {
-          plane.style.opacity = ((1 - p) / 0.1).toFixed(2);
-        } else {
-          plane.style.opacity = '1';
+          opacity = ((1 - p) / 0.1).toFixed(2);
         }
+        plane.style.opacity = opacity;
+        if (labTrail) labTrail.style.opacity = opacity;
         
-        // Path math
+        // Path math: airplane center coordinates
         const x = -150 + (vw + 300) * p;
-        const y = Math.sin(p * Math.PI * 2) * 140; // Sine wave altitude
+        const y = centerY + Math.sin(p * Math.PI * 2) * 140; // Sine wave altitude
         
         // Tangent angle
         const dx = vw + 300;
         const dy = Math.cos(p * Math.PI * 2) * 140 * Math.PI * 2;
         const angle = (Math.atan2(dy, dx) * 180 / Math.PI) - 31; // -31 deg intrinsic SVG offset
 
-        plane.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${angle}deg)`;
+        plane.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%) rotate(${angle.toFixed(1)}deg)`;
+        
+        // Build the trail up to current p
+        if (labTrail) {
+          if (p <= 0.001) {
+            labTrail.setAttribute('d', '');
+          } else {
+            let d = `M -150 ${centerY.toFixed(1)}`;
+            const steps = Math.max(2, Math.floor(p * 80));
+            for (let i = 1; i <= steps; i++) {
+              const stepP = (i / steps) * p;
+              const sx = -150 + (vw + 300) * stepP;
+              const sy = centerY + Math.sin(stepP * Math.PI * 2) * 140;
+              d += ` L ${sx.toFixed(1)} ${sy.toFixed(1)}`;
+            }
+            d += ` L ${x.toFixed(1)} ${y.toFixed(1)}`;
+            labTrail.setAttribute('d', d);
+          }
+        }
       });
     }
   })();
